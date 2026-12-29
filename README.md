@@ -42,7 +42,10 @@
 
 ##
   
-![Snake animation](https://github.com/WantuilMicael/WantuilMicael/blob/output/github-contribution-grid-snake.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/WantuilMicael/WantuilMicael/output/github-contribution-grid-snake-dark.svg">
+  <img alt="Snake animation" src="https://raw.githubusercontent.com/WantuilMicael/WantuilMicael/output/github-contribution-grid-snake.svg">
+</picture>
 </div>
 
   
