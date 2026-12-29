@@ -2,14 +2,37 @@ name: Generate Datas
 
 on:
   schedule: # execute every 12 hours
-    - cron: "* */12 * * *"
+    - cron: "0 */12 * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
 
 jobs:
   build:
     name: Jobs to update datas
     runs-on: ubuntu-latest
     steps:
+      # GitHub stats cards (on failure, the last published images are kept).
+      # Must run before snk: its container creates dist/ as root.
+      - uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: stats
+          options: username=WantuilMicael&show_icons=true&theme=great-gatsby&include_all_commits=true&hide_border=true&hide_rank=true&bg_color=00000000
+          path: dist/stats.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: "true"
+
+      - uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: username=WantuilMicael&theme=great-gatsby&hide_border=true&bg_color=00000000&langs_count=20
+          path: dist/top-langs.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: "true"
+
       # Snake Animation
       - uses: Platane/snk@master
         id: snake-gif
